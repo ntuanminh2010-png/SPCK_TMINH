@@ -253,8 +253,7 @@ async function initializeDetailPage() {
       type: document.querySelector("[data-detail-type]"),
       category: document.querySelector("[data-detail-category]"),
       tags: document.querySelector("[data-detail-tags]"),
-      description: document.querySelector("[data-detail-description]"),
-      applyLink: document.querySelector("[data-apply-link]")
+      description: document.querySelector("[data-detail-description]")
     });
     document.querySelectorAll("[data-job-detail]").forEach(function (element) {
       element.hidden = false;
@@ -278,7 +277,7 @@ async function initializeDetailPage() {
         showFormMessage(
           trackMessage,
           result.created
-            ? "Đã lưu hồ sơ trên trình duyệt này; hồ sơ chưa được gửi tới hàng đợi duyệt chung."
+            ? "Đã lưu hồ sơ ứng tuyển trong localStorage trên trình duyệt này; chưa gửi tới nhà tuyển dụng."
             : "Hồ sơ việc làm này đã được lưu trên trình duyệt này.",
           "success"
         );

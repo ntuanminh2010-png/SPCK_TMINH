@@ -197,7 +197,7 @@ export function getApplications() {
 
 export function submitApplication(job, salaryText) {
   const session = getCurrentUser();
-  if (!session) throw new Error("Vui lòng đăng nhập để gửi hồ sơ ứng tuyển.");
+  if (!session) throw new Error("Vui lòng đăng nhập để lưu hồ sơ ứng tuyển.");
 
   const store = readApplicationStore();
   const applications = store[session.id] || [];
@@ -215,11 +215,10 @@ export function submitApplication(job, salaryText) {
       title: job.title,
       company: job.company,
       location: job.location,
-      salaryText: salaryText || job.salaryText || "",
-      url: job.url
+      salaryText: salaryText || job.salaryText || ""
     },
     status: "local",
-    submittedAt: new Date().toISOString()
+    savedAt: new Date().toISOString()
   };
   applications.unshift(application);
   store[session.id] = applications;

@@ -77,7 +77,8 @@ export function createJobCard(job, featured) {
   const titleRow = createElement("div", featured ? "job-title-row" : "feed-job-title");
   const title = createElement("h2");
   const titleLink = createElement("a", "", job.title);
-  titleLink.href = "job-detail.html?id=" + encodeURIComponent(job.id);
+  const detailUrl = "job-detail.html?id=" + encodeURIComponent(job.id);
+  titleLink.href = detailUrl;
   title.append(titleLink);
   const meta = createElement("p", "", job.company + " · " + job.location);
   titleRow.append(title, meta);
@@ -97,23 +98,11 @@ export function createJobCard(job, featured) {
   if (featured) salary.className = "";
   footer.append(salary);
 
-  if (featured) {
-    const source = document.createElement("a");
-    source.className = "feed-source-link";
-    source.href = job.url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "Nguồn Jobicy ↗";
-    footer.append(source);
-  } else {
-    const source = document.createElement("a");
-    source.className = "feed-source-link";
-    source.href = job.url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "Xem trên Jobicy ↗";
-    footer.append(source);
-  }
+  const detailLink = document.createElement("a");
+  detailLink.className = "feed-source-link";
+  detailLink.href = detailUrl;
+  detailLink.textContent = "Xem chi tiết ↗";
+  footer.append(detailLink);
   card.append(footer);
   return card;
 }
@@ -147,8 +136,6 @@ export function renderJobDetails(job, elements) {
   setText(elements.type, job.type);
   setText(elements.category, job.category);
   elements.logo.replaceWith(createCompanyLogo(job, "feed-company-logo"));
-  elements.applyLink.href = job.url;
-  elements.applyLink.hidden = !job.url;
 
   const tags = elements.tags;
   tags.replaceChildren();
@@ -278,7 +265,7 @@ export function hideFormMessage(element) {
 export function renderApplications(container, applications) {
   container.replaceChildren();
   if (!applications.length) {
-    container.append(createElement("p", "job-list-state", "Bạn chưa lưu việc làm đã ứng tuyển."));
+    container.append(createElement("p", "job-list-state", "Bạn chưa lưu hồ sơ ứng tuyển nào."));
     return;
   }
 
@@ -286,9 +273,9 @@ export function renderApplications(container, applications) {
     const row = createElement("div", "profile-application");
     const info = createElement("div");
     info.append(createElement("strong", "", application.job.title));
-    const submittedAt = application.submittedAt || application.appliedAt;
-    const submittedDate = submittedAt ? new Date(submittedAt).toLocaleDateString("vi-VN") : "";
-    info.append(createElement("small", "", application.job.company + " · Đã gửi " + submittedDate));
+    const savedAt = application.savedAt || application.submittedAt || application.appliedAt;
+    const savedDate = savedAt ? new Date(savedAt).toLocaleDateString("vi-VN") : "";
+    info.append(createElement("small", "", application.job.company + " · Đã lưu " + savedDate));
     const statusLabels = { local: "Lưu cục bộ" };
     const statusValue = Object.prototype.hasOwnProperty.call(statusLabels, application.status)
       ? application.status
@@ -298,12 +285,10 @@ export function renderApplications(container, applications) {
       "application-status application-status-" + statusValue,
       statusLabels[statusValue]
     );
-    const source = document.createElement("a");
-    source.href = application.job.url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "Mở tin tuyển dụng ↗";
-    row.append(info, status, source);
+    const detailLink = document.createElement("a");
+    detailLink.href = "job-detail.html?id=" + encodeURIComponent(application.job.id);
+    detailLink.textContent = "Xem chi tiết";
+    row.append(info, status, detailLink);
     container.append(row);
   });
 }

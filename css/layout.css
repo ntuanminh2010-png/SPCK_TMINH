@@ -534,21 +534,6 @@
   border-top: 1px solid #eef0f4;
 }
 
-.detail-track label {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 0 0 11px;
-  color: #68748a;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.detail-track input {
-  margin-top: 2px;
-  accent-color: var(--color-primary);
-}
-
 .detail-track button {
   width: 100%;
 }

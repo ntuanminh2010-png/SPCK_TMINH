@@ -84,7 +84,6 @@ function normalizeJob(job, includeDescription) {
     salaryPeriod: period,
     annualSalaryMinUsd: annualSalaryMin,
     publishedAt: String(job.pubDate || job.publication_date || ""),
-    url: cleanExternalUrl(job.url || job.job_url),
     source: "Jobicy"
   };
 }
@@ -165,7 +164,7 @@ async function requestJobs(filters, includeDescription) {
       return normalizeJob(job, false);
     })
     .filter(function (job) {
-      return job.id && job.url;
+      return job.id;
     });
   const cacheControl = response.headers.get("Cache-Control") || "";
   const maxAge = Number((cacheControl.match(/max-age=(\d+)/i) || [])[1]);
