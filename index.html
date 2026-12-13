@@ -1,3 +1,174 @@
-<script>
-    location.href = "login.html" 
-</script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Khám phá các cơ hội việc làm IT remote phù hợp với bạn trên Remotee.">
+  <title>Remotee | Việc làm IT remote dành cho bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body class="home-page" data-page="home">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">r</span>
+        <span>remotee<span class="brand-dot">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-links">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-links">
+        <a class="nav-link active" href="jobs.html">Tìm việc</a>
+        <a class="nav-link" href="#danh-muc">Danh mục</a>
+        <a class="nav-link" href="#loi-ich">Về Remotee</a>
+        <div class="nav-actions" data-user-menu>
+          <a class="nav-login" href="auth.html?mode=login">Đăng nhập</a>
+          <a class="nav-register" href="auth.html?mode=register">Tạo tài khoản <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="hero-kicker-dot"></span> Nền tảng việc làm IT remote</span>
+          <h1>Làm việc ở bất cứ đâu.<br><span>Phát triển không giới hạn.</span></h1>
+          <p>Cơ hội công nghệ chất lượng, công việc linh hoạt và đội ngũ tuyệt vời — tất cả ở một nơi.</p>
+
+          <form class="job-search" data-job-search role="search">
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <span class="sr-only">Từ khóa, vị trí hoặc kỹ năng</span>
+              <input name="keyword" type="search" placeholder="Chức danh, kỹ năng hoặc công ty">
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field location-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span class="sr-only">Khu vực</span>
+              <input name="location" type="search" placeholder="Khu vực (ví dụ: Việt Nam)">
+            </label>
+            <button type="submit" class="search-button"><span class="search-button-label">Tìm việc</span><span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="popular-searches">
+            <span>Đang được tìm:</span>
+            <button type="button" data-search-term="Frontend">Frontend</button>
+            <button type="button" data-search-term="UI/UX">UI/UX</button>
+            <button type="button" data-search-term="React">React</button>
+            <button type="button" data-search-term="Backend">Backend</button>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-blob"></div>
+          <div class="hero-code-card">
+            <div class="code-window-top"><span></span><span></span><span></span><small>your-next-role.js</small></div>
+            <div class="code-content">
+              <span class="code-line"><i>01</i><b>const</b> dreamJob = {</span>
+              <span class="code-line indent"><i>02</i>location: <em>"anywhere"</em>,</span>
+              <span class="code-line indent"><i>03</i>flexibility: <em>true</em>,</span>
+              <span class="code-line indent"><i>04</i>growth: <em>"unlimited"</em></span>
+              <span class="code-line"><i>05</i>};</span>
+              <span class="code-line code-cursor"><i>06</i><b>find</b>(dreamJob)<span></span></span>
+            </div>
+          </div>
+          <div class="floating-note note-top"><span class="note-icon note-spark">✦</span><span><strong>Việc mới mỗi ngày</strong><small>Đúng gu của bạn</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-icon note-globe">◎</span><span><strong>Remote 100%</strong><small>Làm việc mọi nơi</small></span></div>
+          <div class="hero-sticker">work<br>your way<span>↗</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom-glow"></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Nguồn dữ liệu tuyển dụng">
+      <p>Cơ hội IT remote</p>
+      <strong>Được cập nhật thường xuyên</strong>
+      <span>Tin tuyển dụng do</span>
+      <a class="job-source-credit" href="https://jobicy.com/jobs-rss-feed" target="_blank" rel="noopener noreferrer">Jobicy cung cấp ↗</a>
+      <span class="trust-company">Ứng tuyển trực tiếp tại nguồn tin.</span>
+    </section>
+
+    <section class="categories-section page-section" id="danh-muc">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Tìm đúng hướng đi</span>
+          <h2>Khám phá theo lĩnh vực</h2>
+        </div>
+        <a class="section-link" href="jobs.html">Xem tất cả việc làm <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card category-blue" type="button" data-category-filter="Frontend">
+          <span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>
+          <span class="category-name">Frontend</span><span class="category-count">Phát triển giao diện</span><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card category-lilac" type="button" data-category-filter="Backend">
+          <span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01m4-10h4m-4 10h4"/></svg></span>
+          <span class="category-name">Backend</span><span class="category-count">Hệ thống & API</span><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card category-peach" type="button" data-category-filter="Design">
+          <span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3c0-5.1-4-9.2-9-9.2Z"/><path d="M7.5 12h.01M9 7.5h.01M14 7.5h.01"/></svg></span>
+          <span class="category-name">Product Design</span><span class="category-count">Thiết kế sản phẩm</span><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card category-mint" type="button" data-category-filter="DevOps">
+          <span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.7-7.9A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/><path d="m10 14 2-2 2 2m-2-2v6"/></svg></span>
+          <span class="category-name">DevOps & Cloud</span><span class="category-count">Hạ tầng & triển khai</span><span class="category-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="jobs-section page-section" id="viec-lam">
+      <div class="section-heading jobs-heading">
+        <div>
+          <span class="section-kicker">Cơ hội dành cho bạn</span>
+          <h2>Việc làm nổi bật <span class="heading-spark">✦</span></h2>
+        </div>
+        <a class="section-link" href="jobs.html">Khám phá tất cả <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="job-toolbar">
+        <div class="job-filter-tabs" role="group" aria-label="Lọc theo danh mục">
+          <button class="filter-tab active" type="button" data-category-filter="all" aria-pressed="true">Tất cả</button>
+          <button class="filter-tab" type="button" data-category-filter="Frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-tab" type="button" data-category-filter="Backend" aria-pressed="false">Backend</button>
+          <button class="filter-tab" type="button" data-category-filter="Design" aria-pressed="false">Design</button>
+          <button class="filter-tab" type="button" data-category-filter="DevOps" aria-pressed="false">DevOps</button>
+        </div>
+        <span class="jobs-result" data-jobs-result aria-live="polite">Đang hiển thị <strong>6</strong> vị trí</span>
+      </div>
+      <div class="jobs-grid" data-job-list aria-live="polite">
+        <p class="job-list-state">Đang tải việc làm mới nhất…</p>
+      </div>
+      <p class="job-source-note">Nguồn tin tuyển dụng: <a href="https://jobicy.com/jobs-rss-feed" target="_blank" rel="noopener noreferrer">Jobicy</a>. Nhấn vào việc làm để xem nguồn và nộp hồ sơ.</p>
+      <div class="jobs-more"><a href="#viec-lam">Xem thêm việc làm <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="join-banner page-section" id="loi-ich">
+      <div class="join-orb join-orb-one"></div><div class="join-orb join-orb-two"></div>
+      <div class="join-content">
+        <span class="section-kicker">Bước tiếp theo trong sự nghiệp</span>
+        <h2>Công việc tiếp theo<br>có thể bắt đầu từ đây.</h2>
+        <p>Tạo hồ sơ miễn phí và để cơ hội phù hợp tìm đến bạn.</p>
+        <a class="join-button" href="auth.html?mode=register">Tạo hồ sơ miễn phí <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="join-decoration" aria-hidden="true"><span>R</span><i>REMOTE<br>READY</i><b>✦</b></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+    <span>Tìm việc IT theo cách của bạn.</span>
+    <span>© 2025 Remotee</span>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

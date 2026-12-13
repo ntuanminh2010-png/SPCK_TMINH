@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý thông tin cá nhân và theo dõi các việc làm đã ứng tuyển trên Remotee.">
+  <title>Hồ sơ của tôi | Remotee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body class="app-page profile-page" data-page="profile">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-links"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="primary-links">
+        <a class="nav-link" href="jobs.html">Tìm việc</a>
+        <a class="nav-link" href="index.html#danh-muc">Danh mục</a>
+        <div class="nav-actions" data-user-menu>
+          <a class="nav-login" href="auth.html?mode=login">Đăng nhập</a>
+          <a class="nav-register" href="auth.html?mode=register">Tạo tài khoản <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main page-width">
+    <section class="page-intro">
+      <span class="page-eyebrow">Tài khoản Remotee</span>
+      <h1>Hồ sơ của tôi</h1>
+      <p>Quản lý thông tin cá nhân và những cơ hội bạn đang theo dõi.</p>
+    </section>
+
+    <div class="profile-grid">
+      <aside class="panel profile-card">
+        <div class="profile-avatar" data-profile-avatar>R</div>
+        <h1 data-profile-name>Đang tải hồ sơ…</h1>
+        <p data-profile-email></p>
+        <div class="profile-actions">
+          <a class="secondary-button" href="jobs.html">Khám phá việc làm</a>
+          <button class="text-button" type="button" data-sign-out>Đăng xuất</button>
+        </div>
+      </aside>
+
+      <div class="profile-content">
+        <section class="panel profile-section">
+          <h2>Thông tin cá nhân</h2>
+          <form class="profile-edit-form" data-profile-form>
+            <label class="app-field">Tên hiển thị
+              <input name="name" type="text" minlength="2" required>
+            </label>
+            <p class="notice" data-profile-message hidden></p>
+            <button class="primary-button" type="submit">Lưu thay đổi</button>
+          </form>
+        </section>
+        <section class="panel profile-section">
+          <h2>Hồ sơ ứng tuyển</h2>
+          <p class="muted">Hồ sơ được lưu trong hàng chờ để người quản lý duyệt.</p>
+          <div class="profile-list" data-applications aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-width app-footer">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+    <span>Thông tin tài khoản chỉ lưu trên trình duyệt này.</span>
+    <span>© 2025 Remotee</span>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

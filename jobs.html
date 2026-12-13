@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tìm việc IT remote theo mức lương, công nghệ, cấp bậc và khu vực.">
+  <title>Tìm việc IT remote | Remotee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body class="app-page jobs-page" data-page="jobs">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-links"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="primary-links">
+        <a class="nav-link active" href="jobs.html">Tìm việc</a>
+        <a class="nav-link" href="index.html#danh-muc">Danh mục</a>
+        <a class="nav-link" href="index.html#loi-ich">Về Remotee</a>
+        <div class="nav-actions" data-user-menu>
+          <a class="nav-login" href="auth.html?mode=login">Đăng nhập</a>
+          <a class="nav-register" href="auth.html?mode=register">Tạo tài khoản <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <div class="page-width">
+      <section class="page-intro">
+        <span class="page-eyebrow">Remote IT jobs</span>
+        <h1>Tìm công việc tiếp theo của bạn</h1>
+        <p>Lọc cơ hội theo kỹ năng, cấp bậc và mức lương mong muốn.</p>
+      </section>
+
+      <div class="jobs-filter-layout">
+        <aside class="panel filter-panel">
+          <h2>Bộ lọc việc làm</h2>
+          <form data-jobs-filter>
+            <div class="filter-group">
+              <h3>Khu vực</h3>
+              <select name="geo" aria-label="Chọn khu vực">
+                <option value="">Tất cả khu vực</option>
+                <option value="anywhere">Làm việc mọi nơi</option>
+                <option value="apac">Châu Á - Thái Bình Dương</option>
+                <option value="europe">Châu Âu</option>
+                <option value="usa">Hoa Kỳ</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Lĩnh vực</h3>
+              <select name="industry" aria-label="Chọn lĩnh vực">
+                <option value="engineering,admin,data-science,cybersecurity,qa-testing,web-app-design">Việc làm IT</option>
+                <option value="">Tất cả lĩnh vực</option>
+                <option value="engineering">Software Engineering</option>
+                <option value="data-science">Data Science</option>
+                <option value="cybersecurity">Cybersecurity</option>
+                <option value="admin">DevOps & Infrastructure</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Công nghệ</h3>
+              <select name="stack" aria-label="Chọn công nghệ">
+                <option value="">Tất cả công nghệ</option>
+                <option value="javascript">JavaScript</option>
+                <option value="react">React</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="node.js">Node.js</option>
+                <option value="aws">AWS</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Cấp bậc</h3>
+              <select name="level" aria-label="Chọn cấp bậc">
+                <option value="">Mọi cấp bậc</option>
+                <option value="entry-level">Entry level</option>
+                <option value="junior">Junior</option>
+                <option value="midweight">Mid-level</option>
+                <option value="senior">Senior</option>
+                <option value="director">Director</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Hình thức</h3>
+              <select name="type" aria-label="Chọn hình thức công việc">
+                <option value="">Tất cả hình thức</option>
+                <option value="full-time">Full-time</option>
+                <option value="contract">Contract</option>
+                <option value="part-time">Part-time</option>
+                <option value="internship">Internship</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Lương tối thiểu (USD/năm)</h3>
+              <select name="minSalary" aria-label="Chọn mức lương tối thiểu">
+                <option value="">Không giới hạn</option>
+                <option value="40000">$40.000+</option>
+                <option value="70000">$70.000+</option>
+                <option value="100000">$100.000+</option>
+                <option value="150000">$150.000+</option>
+              </select>
+            </div>
+            <div class="jobs-filter-actions">
+              <button class="primary-button" type="submit">Áp dụng</button>
+              <button class="secondary-button" type="button" data-reset-filters>Xóa lọc</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="jobs-content" id="jobs-results" aria-label="Kết quả tìm việc">
+          <form class="panel jobs-search" data-jobs-search>
+            <label class="sr-only" for="jobs-keyword">Từ khóa công việc</label>
+            <input id="jobs-keyword" name="query" type="search" placeholder="Chức danh, kỹ năng hoặc công ty">
+            <button class="primary-button" type="submit">Tìm việc</button>
+          </form>
+          <div class="jobs-toolbar">
+            <strong data-jobs-count>Đang tải việc làm…</strong>
+            <span>Sắp xếp: mới nhất</span>
+          </div>
+          <p class="api-attribution">Tin tuyển dụng do <a href="https://jobicy.com/jobs-rss-feed" target="_blank" rel="noopener noreferrer">Jobicy cung cấp</a>. Nhấn “Xem trên Jobicy” để xem tin gốc và ứng tuyển.</p>
+          <div class="feed-grid" data-jobs-list aria-live="polite">
+            <p class="job-list-state">Đang tải việc làm mới nhất…</p>
+          </div>
+          <nav class="pagination" data-pagination aria-label="Phân trang kết quả việc làm"></nav>
+          <p class="notice notice-error" data-jobs-message hidden></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-width app-footer">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+    <span>Việc làm được tổng hợp từ Jobicy.</span>
+    <span>© 2025 Remotee</span>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
