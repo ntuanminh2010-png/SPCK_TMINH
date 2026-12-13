@@ -43,7 +43,11 @@ function normalizeJob(job, includeDescription) {
   const parsedSalary = parseSalaryRange(salaryText);
   const salaryMin = numberOrNull(job.salaryMin) ?? parsedSalary.min;
   const salaryMax = numberOrNull(job.salaryMax) ?? parsedSalary.max;
-  const currency = String(job.salaryCurrency || (salaryText.match(/\b(USD|EUR|GBP|CAD|AUD)\b/i) || [])[0] || "USD").toUpperCase();
+  const currency = String(
+    job.salaryCurrency ||
+      (salaryText.match(/\b(USD|EUR|GBP|CAD|AUD)\b/i) || [])[0] ||
+      "USD"
+  ).toUpperCase();
   const period = String(job.salaryPeriod || "").toLowerCase();
   let annualSalaryMin = null;
   if (salaryMin !== null && currency === "USD") {
@@ -87,7 +91,12 @@ function normalizeJob(job, includeDescription) {
 
 function buildUrl(filters) {
   const params = new URLSearchParams({ count: "100" });
-  const searchTerms = [filters.query, filters.stack].filter(Boolean).map(function (value) { return value.trim(); }).filter(Boolean);
+  const searchTerms = [filters.query, filters.stack]
+    .filter(Boolean)
+    .map(function (value) {
+      return value.trim();
+    })
+    .filter(Boolean);
   const query = searchTerms.join(" ");
   if (query.length >= 2) params.set("tag", query.slice(0, 140));
   if (filters.geo) params.set("geo", filters.geo);
@@ -151,7 +160,13 @@ async function requestJobs(filters, includeDescription) {
 
   const payload = await response.json();
   if (!payload || !Array.isArray(payload.jobs)) throw new Error("API việc làm trả về dữ liệu không đúng định dạng.");
-  const jobs = payload.jobs.map(function (job) { return normalizeJob(job, false); }).filter(function (job) { return job.id && job.url; });
+  const jobs = payload.jobs
+    .map(function (job) {
+      return normalizeJob(job, false);
+    })
+    .filter(function (job) {
+      return job.id && job.url;
+    });
   const cacheControl = response.headers.get("Cache-Control") || "";
   const maxAge = Number((cacheControl.match(/max-age=(\d+)/i) || [])[1]);
   writeCache(url, jobs, maxAge > 0 ? Math.min(maxAge * 1000, CACHE_LIFETIME) : CACHE_LIFETIME);
@@ -172,7 +187,9 @@ export async function getJobById(id) {
 
   const response = await fetch(url, { headers: { Accept: "application/json" } });
   if (!response.ok) {
-    if (response.status === 404 || response.status === 410) throw new Error("Việc làm này không còn tồn tại hoặc đã đóng.");
+    if (response.status === 404 || response.status === 410) {
+      throw new Error("Việc làm này không còn tồn tại hoặc đã đóng.");
+    }
     throw new Error("Không tải được chi tiết việc làm (HTTP " + response.status + ").");
   }
 

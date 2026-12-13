@@ -7,7 +7,10 @@
   <title>Đăng nhập hoặc đăng ký | Remotee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/style.css">
@@ -16,8 +19,19 @@
 <body class="app-page auth-hub-page" data-page="auth">
   <header class="site-header">
     <nav class="site-nav" aria-label="Điều hướng chính">
-      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-links"><span></span><span></span><span></span></button>
+      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">r</span>
+        <span>remotee<span class="brand-dot">.</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Mở menu"
+        aria-expanded="false"
+        aria-controls="primary-links"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <div class="nav-links" id="primary-links">
         <a class="nav-link" href="jobs.html">Tìm việc</a>
         <a class="nav-link" href="index.html#danh-muc">Danh mục</a>
@@ -32,18 +46,43 @@
   <main class="auth-hub-wrap">
     <section class="auth-hub">
       <aside class="auth-hub-aside">
-        <a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+        <a class="brand brand-light" href="index.html">
+          <span class="brand-mark" aria-hidden="true">r</span>
+          <span>remotee<span class="brand-dot">.</span></span>
+        </a>
         <div>
           <h1>Công việc tốt.<br>Cuộc sống tự do.</h1>
           <p>Đăng nhập để lưu cơ hội phù hợp và theo dõi hành trình sự nghiệp remote của bạn.</p>
         </div>
-        <div class="auth-benefits"><span>Việc làm IT remote</span><span>Theo dõi ứng tuyển</span><span>Hồ sơ cá nhân</span></div>
+        <div class="auth-benefits">
+          <span>Việc làm IT remote</span>
+          <span>Theo dõi ứng tuyển</span>
+          <span>Hồ sơ cá nhân</span>
+        </div>
       </aside>
 
       <section class="auth-hub-form" aria-label="Tài khoản Remotee">
         <div class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
-          <button type="button" role="tab" id="login-tab" data-auth-tab="login" aria-selected="true" aria-controls="login-view">Đăng nhập</button>
-          <button type="button" role="tab" id="register-tab" data-auth-tab="register" aria-selected="false" aria-controls="register-view">Tạo tài khoản</button>
+          <button
+            type="button"
+            role="tab"
+            id="login-tab"
+            data-auth-tab="login"
+            aria-selected="true"
+            aria-controls="login-view"
+          >
+            Đăng nhập
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="register-tab"
+            data-auth-tab="register"
+            aria-selected="false"
+            aria-controls="register-view"
+          >
+            Tạo tài khoản
+          </button>
         </div>
 
         <div data-auth-view="login" id="login-view" role="tabpanel" aria-labelledby="login-tab">
@@ -54,12 +93,22 @@
               <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             </label>
             <label class="app-field">Mật khẩu
-              <input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required>
+              <input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                placeholder="Tối thiểu 8 ký tự"
+                required
+              >
             </label>
             <p class="notice notice-error" data-login-message hidden></p>
             <button class="primary-button" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
           </form>
-          <div class="auth-helper">Chưa có tài khoản? <button type="button" class="text-button" data-auth-tab="register">Đăng ký miễn phí</button></div>
+          <div class="auth-helper">
+            Chưa có tài khoản?
+            <button type="button" class="text-button" data-auth-tab="register">Đăng ký miễn phí</button>
+          </div>
         </div>
 
         <div data-auth-view="register" id="register-view" role="tabpanel" aria-labelledby="register-tab" hidden>
@@ -73,16 +122,29 @@
               <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             </label>
             <label class="app-field">Mật khẩu
-              <input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Ít nhất 8 ký tự" required>
+              <input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Ít nhất 8 ký tự"
+                required
+              >
             </label>
             <label class="app-field">Xác nhận mật khẩu
               <input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
             </label>
-            <label class="auth-consent"><input name="terms" type="checkbox" required> Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật.</label>
+            <label class="auth-consent">
+              <input name="terms" type="checkbox" required>
+              Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật.
+            </label>
             <p class="notice notice-error" data-register-message hidden></p>
             <button class="primary-button" type="submit">Tạo tài khoản</button>
           </form>
-          <div class="auth-helper">Đã có tài khoản? <button type="button" class="text-button" data-auth-tab="login">Đăng nhập</button></div>
+          <div class="auth-helper">
+            Đã có tài khoản?
+            <button type="button" class="text-button" data-auth-tab="login">Đăng nhập</button>
+          </div>
         </div>
         <p class="auth-demo-note">Bản mẫu lưu tài khoản trong trình duyệt này; chưa có máy chủ xác thực. Không dùng mật khẩu thật.</p>
       </section>
@@ -90,7 +152,10 @@
   </main>
 
   <footer class="page-width app-footer">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">r</span>
+      <span>remotee<span class="brand-dot">.</span></span>
+    </a>
     <span>Tìm việc IT theo cách của bạn.</span>
     <span>© 2025 Remotee</span>
   </footer>

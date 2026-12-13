@@ -41,7 +41,11 @@ function createCompanyLogo(job, className) {
     logo.alt = "";
     logo.loading = "lazy";
     logo.addEventListener("error", function () {
-      const fallback = createElement("span", className + " feed-company-fallback", (job.company || "R").charAt(0).toUpperCase());
+      const fallback = createElement(
+        "span",
+        className + " feed-company-fallback",
+        (job.company || "R").charAt(0).toUpperCase()
+      );
       logo.replaceWith(fallback);
     }, { once: true });
   } else {
@@ -117,7 +121,13 @@ export function createJobCard(job, featured) {
 export function renderJobList(container, jobs, options) {
   container.replaceChildren();
   if (!jobs.length) {
-    container.append(createElement("p", "job-list-state", options && options.emptyMessage || "Không tìm thấy việc làm phù hợp."));
+    container.append(
+      createElement(
+        "p",
+        "job-list-state",
+        (options && options.emptyMessage) || "Không tìm thấy việc làm phù hợp."
+      )
+    );
     return;
   }
 
@@ -160,7 +170,22 @@ function decodeEntities(value) {
 function sanitizeDescription(html) {
   const parsed = new DOMParser().parseFromString(html, "text/html");
   const output = document.createDocumentFragment();
-  const allowed = new Set(["P", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "B", "EM", "I", "BR", "A", "BLOCKQUOTE"]);
+  const allowed = new Set([
+    "P",
+    "H2",
+    "H3",
+    "H4",
+    "UL",
+    "OL",
+    "LI",
+    "STRONG",
+    "B",
+    "EM",
+    "I",
+    "BR",
+    "A",
+    "BLOCKQUOTE"
+  ]);
   const blocked = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "SVG", "FORM"]);
 
   function copyNode(node, parent) {
@@ -264,9 +289,15 @@ export function renderApplications(container, applications) {
     const submittedAt = application.submittedAt || application.appliedAt;
     const submittedDate = submittedAt ? new Date(submittedAt).toLocaleDateString("vi-VN") : "";
     info.append(createElement("small", "", application.job.company + " · Đã gửi " + submittedDate));
-    const statusLabels = { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối" };
-    const statusValue = Object.prototype.hasOwnProperty.call(statusLabels, application.status) ? application.status : "pending";
-    const status = createElement("span", "application-status application-status-" + statusValue, statusLabels[statusValue]);
+    const statusLabels = { local: "Lưu cục bộ" };
+    const statusValue = Object.prototype.hasOwnProperty.call(statusLabels, application.status)
+      ? application.status
+      : "local";
+    const status = createElement(
+      "span",
+      "application-status application-status-" + statusValue,
+      statusLabels[statusValue]
+    );
     const source = document.createElement("a");
     source.href = application.job.url;
     source.target = "_blank";

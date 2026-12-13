@@ -1,4 +1,5 @@
 :root {
+  /* Colors */
   --color-ink: #172033;
   --color-muted: #788397;
   --color-border: #e7ebf2;
@@ -8,9 +9,15 @@
   --color-primary-dark: #405de1;
   --color-success: #329773;
   --color-danger: #c64d60;
+
+  /* Typography */
   --font-body: "DM Sans", sans-serif;
   --font-heading: "Manrope", sans-serif;
+
+  /* Layout */
   --content-width: 1160px;
   --radius-card: 12px;
+
+  /* Effects */
   --shadow-card: 0 12px 30px rgba(37, 55, 102, .07);
 }

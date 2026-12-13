@@ -70,7 +70,10 @@ function renderFeaturedJobs(jobs, category) {
   const container = document.querySelector("[data-job-list]");
   if (!container) return;
   const visibleJobs = jobs.filter(function (job) { return categoryFilterMatches(job, category); }).slice(0, 6);
-  renderJobList(container, visibleJobs, { featured: true, emptyMessage: "Chưa tìm thấy việc làm phù hợp. Hãy xem toàn bộ danh sách." });
+  renderJobList(container, visibleJobs, {
+    featured: true,
+    emptyMessage: "Chưa tìm thấy việc làm phù hợp. Hãy xem toàn bộ danh sách."
+  });
   const count = document.querySelector("[data-jobs-result]");
   if (count) count.textContent = "Đang hiển thị " + visibleJobs.length + " vị trí";
 }
@@ -274,7 +277,9 @@ async function initializeDetailPage() {
         const result = await submitApplication(job, formatSalary(job));
         showFormMessage(
           trackMessage,
-          result.created ? "Hồ sơ đã được gửi vào hàng chờ duyệt." : "Hồ sơ cho việc làm này đang chờ duyệt.",
+          result.created
+            ? "Đã lưu hồ sơ trên trình duyệt này; hồ sơ chưa được gửi tới hàng đợi duyệt chung."
+            : "Hồ sơ việc làm này đã được lưu trên trình duyệt này.",
           "success"
         );
       } catch (error) {
@@ -325,11 +330,13 @@ async function initializeAuthPage() {
 
   registerForm.elements.password.addEventListener("input", function () {
     const confirm = registerForm.elements.confirmPassword;
-    confirm.setCustomValidity(confirm.value && confirm.value !== registerForm.elements.password.value ? "Mật khẩu xác nhận chưa khớp." : "");
+    const passwordsMismatch = confirm.value && confirm.value !== registerForm.elements.password.value;
+    confirm.setCustomValidity(passwordsMismatch ? "Mật khẩu xác nhận chưa khớp." : "");
   });
   registerForm.elements.confirmPassword.addEventListener("input", function () {
     const confirm = registerForm.elements.confirmPassword;
-    confirm.setCustomValidity(confirm.value !== registerForm.elements.password.value ? "Mật khẩu xác nhận chưa khớp." : "");
+    const passwordsMismatch = confirm.value !== registerForm.elements.password.value;
+    confirm.setCustomValidity(passwordsMismatch ? "Mật khẩu xác nhận chưa khớp." : "");
   });
 
   loginForm.addEventListener("submit", async function (event) {
@@ -337,7 +344,11 @@ async function initializeAuthPage() {
     hideFormMessage(loginMessage);
     if (!loginForm.reportValidity()) return;
     if (!storageReady) {
-      showFormMessage(loginMessage, "Không thể khởi tạo kho tài khoản. Hãy tải lại trang hoặc kiểm tra máy chủ local.", "error");
+      showFormMessage(
+        loginMessage,
+        "Không thể khởi tạo kho tài khoản. Hãy mở website qua HTTP/HTTPS và kiểm tra data/users.json.",
+        "error"
+      );
       return;
     }
     try {
@@ -356,7 +367,11 @@ async function initializeAuthPage() {
     hideFormMessage(registerMessage);
     if (!registerForm.reportValidity()) return;
     if (!storageReady) {
-      showFormMessage(registerMessage, "Không thể khởi tạo kho tài khoản. Hãy tải lại trang hoặc kiểm tra máy chủ local.", "error");
+      showFormMessage(
+        registerMessage,
+        "Không thể khởi tạo kho tài khoản. Hãy mở website qua HTTP/HTTPS và kiểm tra data/users.json.",
+        "error"
+      );
       return;
     }
     try {

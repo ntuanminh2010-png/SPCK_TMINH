@@ -7,7 +7,10 @@
   <title>Chi tiết việc làm | Remotee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/style.css">
@@ -16,8 +19,19 @@
 <body class="app-page detail-page" data-page="detail">
   <header class="site-header">
     <nav class="site-nav" aria-label="Điều hướng chính">
-      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-links"><span></span><span></span><span></span></button>
+      <a class="brand" href="index.html" aria-label="Remotee - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">r</span>
+        <span>remotee<span class="brand-dot">.</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Mở menu"
+        aria-expanded="false"
+        aria-controls="primary-links"
+      >
+        <span></span><span></span><span></span>
+      </button>
       <div class="nav-links" id="primary-links">
         <a class="nav-link active" href="jobs.html">Tìm việc</a>
         <a class="nav-link" href="index.html#danh-muc">Danh mục</a>
@@ -41,7 +55,9 @@
           </div>
         </div>
         <div class="detail-badges">
-          <span data-detail-level></span><span data-detail-type></span><span data-detail-category></span>
+          <span data-detail-level></span>
+          <span data-detail-type></span>
+          <span data-detail-category></span>
           <span>Đăng: <span data-detail-published></span></span>
         </div>
         <div class="feed-job-meta" data-detail-tags></div>
@@ -49,18 +65,27 @@
           <h2>Mô tả công việc</h2>
           <div class="detail-description" data-detail-description></div>
         </section>
-        <p class="api-attribution">Tin tuyển dụng do <a href="https://jobicy.com/jobs-rss-feed" target="_blank" rel="noopener noreferrer">Jobicy cung cấp</a>. Mô tả và thông tin thuộc về nhà tuyển dụng.</p>
+        <p class="api-attribution">
+          Tin tuyển dụng do
+          <a href="https://jobicy.com/jobs-rss-feed" target="_blank" rel="noopener noreferrer">Jobicy cung cấp</a>.
+          Mô tả và thông tin thuộc về nhà tuyển dụng.
+        </p>
       </div>
 
       <aside class="panel detail-sidebar" data-job-detail hidden>
         <span class="detail-salary-label">Mức lương</span>
         <p class="detail-salary" data-detail-salary>Lương thỏa thuận</p>
-        <a class="primary-button" data-apply-link href="#" target="_blank" rel="noopener noreferrer">Ứng tuyển trên Jobicy ↗</a>
+        <a class="primary-button" data-apply-link href="#" target="_blank" rel="noopener noreferrer">
+          Ứng tuyển trên Jobicy ↗
+        </a>
         <p class="detail-sidebar-note">Bạn sẽ được chuyển tới tin gốc trên Jobicy để xem hướng dẫn ứng tuyển.</p>
         <form class="detail-track" data-application-form>
-          <label><input type="checkbox" name="applied" required> Tôi đã gửi ứng tuyển trên trang tin gốc và muốn chuyển hồ sơ vào hàng chờ duyệt.</label>
+          <label>
+            <input type="checkbox" name="applied" required>
+            Tôi đã gửi ứng tuyển trên trang tin gốc và muốn lưu việc này trên trình duyệt.
+          </label>
           <p class="notice" data-track-message hidden></p>
-          <button class="secondary-button" type="submit">Gửi hồ sơ chờ duyệt</button>
+          <button class="secondary-button" type="submit">Lưu vào hồ sơ</button>
         </form>
       </aside>
 
@@ -71,7 +96,10 @@
   </main>
 
   <footer class="page-width app-footer">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span>remotee<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">r</span>
+      <span>remotee<span class="brand-dot">.</span></span>
+    </a>
     <a href="jobs.html">Quay lại danh sách việc làm</a>
     <span>© 2025 Remotee</span>
   </footer>

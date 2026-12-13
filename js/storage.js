@@ -1,5 +1,6 @@
 const USERS_KEY = "remotee.users.v1";
 const SESSION_KEY = "remotee.session.v1";
+const APPLICATIONS_KEY = "remotee.applications.v1";
 const SEED_URL = new URL("../data/users.json", import.meta.url);
 const PASSWORD_ITERATIONS = 150000;
 
@@ -141,50 +142,87 @@ export function updateCurrentUserName(name) {
   return updatedSession;
 }
 
-async function requestApplications(url, options) {
-  let response;
-  try {
-    response = await fetch(url, options);
-  } catch (error) {
-    throw new Error("Không kết nối được máy chủ lưu hồ sơ. Hãy chạy `node server.js` từ thư mục dự án.");
+function readApplicationStore() {
+  const applications = readJson(APPLICATIONS_KEY, {});
+  if (!applications || typeof applications !== "object" || Array.isArray(applications)) {
+    throw new Error("Danh sách hồ sơ trong trình duyệt không đúng định dạng.");
   }
-
-  let payload;
-  try {
-    payload = await response.json();
-  } catch (error) {
-    throw new Error("Máy chủ chưa bật API lưu hồ sơ. Hãy chạy `node server.js` thay vì máy chủ tĩnh.");
-  }
-  if (!response.ok) throw new Error(payload.error || "Máy chủ không thể xử lý hồ sơ ứng tuyển.");
-  return payload;
+  return applications;
 }
 
-export async function getApplications() {
+function normalizeApplication(application, session) {
+  if (!application || typeof application !== "object") {
+    throw new Error("Một hồ sơ đã lưu trong trình duyệt không hợp lệ.");
+  }
+
+  if (application.job && typeof application.job === "object") {
+    return Object.assign({}, application, {
+      status: "local"
+    });
+  }
+
+  if (!application.jobId) throw new Error("Một hồ sơ đã lưu trong trình duyệt bị thiếu mã việc làm.");
+  return {
+    id: String(application.jobId),
+    applicant: session,
+    job: {
+      id: String(application.jobId),
+      title: String(application.title || "Việc làm"),
+      company: String(application.company || "Công ty"),
+      location: "",
+      salaryText: "",
+      url: String(application.url || "")
+    },
+    status: "local",
+    submittedAt: application.submittedAt || application.appliedAt || new Date().toISOString()
+  };
+}
+
+export function getApplications() {
   const session = getCurrentUser();
   if (!session) return [];
-  const url = "/api/applications?email=" + encodeURIComponent(session.email);
-  const payload = await requestApplications(url);
-  if (!Array.isArray(payload.applications)) throw new Error("Máy chủ trả về danh sách hồ sơ không hợp lệ.");
-  return payload.applications;
+  const store = readApplicationStore();
+  const saved = store[session.id] || [];
+  if (!Array.isArray(saved)) throw new Error("Danh sách hồ sơ của tài khoản không đúng định dạng.");
+  const applications = saved.map(function (application) {
+    return normalizeApplication(application, session);
+  });
+
+  if (saved.some(function (application) { return !application.job; })) {
+    store[session.id] = applications;
+    writeJson(APPLICATIONS_KEY, store);
+  }
+  return applications;
 }
 
-export async function submitApplication(job, salaryText) {
+export function submitApplication(job, salaryText) {
   const session = getCurrentUser();
   if (!session) throw new Error("Vui lòng đăng nhập để gửi hồ sơ ứng tuyển.");
 
-  return requestApplications("/api/applications", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      applicant: session,
-      job: {
-        id: job.id,
-        title: job.title,
-        company: job.company,
-        location: job.location,
-        salaryText: salaryText || job.salaryText,
-        url: job.url
-      }
-    })
+  const store = readApplicationStore();
+  const applications = store[session.id] || [];
+  if (!Array.isArray(applications)) throw new Error("Danh sách hồ sơ của tài khoản không đúng định dạng.");
+  const existing = applications.find(function (application) {
+    return String(application.job ? application.job.id : application.jobId) === String(job.id);
   });
+  if (existing) return { application: normalizeApplication(existing, session), created: false };
+
+  const application = {
+    id: crypto.randomUUID(),
+    applicant: session,
+    job: {
+      id: String(job.id),
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      salaryText: salaryText || job.salaryText || "",
+      url: job.url
+    },
+    status: "local",
+    submittedAt: new Date().toISOString()
+  };
+  applications.unshift(application);
+  store[session.id] = applications;
+  writeJson(APPLICATIONS_KEY, store);
+  return { application: application, created: true };
 }

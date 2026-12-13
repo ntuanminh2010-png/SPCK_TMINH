@@ -2,21 +2,36 @@
 
 ## Chạy dự án
 
-Ứng dụng dùng HTML/CSS/JavaScript, ES modules, Web Crypto và một máy chủ Node.js cục bộ để ghi hồ sơ ứng tuyển. Không mở trực tiếp bằng `file://` hoặc máy chủ tĩnh vì chúng không thể ghi dữ liệu vào JSON.
+Ứng dụng thuần HTML/CSS/JavaScript, gọi Jobicy API để lấy việc làm và dùng `localStorage` cho dữ liệu tài khoản, phiên đăng nhập, cache và hồ sơ ứng tuyển. Không có backend riêng.
 
-Chạy lệnh sau tại thư mục dự án:
+Mở bằng VS Code Live Server hoặc một dịch vụ host tĩnh. ES modules, `fetch` và Web Crypto cần HTTP/HTTPS; không mở trực tiếp bằng `file://`.
 
-```powershell
-node server.js
+## Cấu trúc dự án
+
+```text
+index.html, jobs.html, job-detail.html, auth.html, profile.html
+├── css/
+│   ├── variables.css  # Design tokens
+│   ├── base.css       # Reset, thành phần dùng chung
+│   ├── layout.css     # Layout và giao diện các trang
+│   └── style.css      # Giao diện trang chủ và kiểu tương thích
+├── js/
+│   ├── api.js         # Jobicy API, cache và lọc dữ liệu
+│   ├── auth.js        # Điều phối đăng nhập và đăng ký
+│   ├── storage.js     # Tài khoản, phiên và hồ sơ trong localStorage
+│   ├── ui.js          # Render giao diện và thông báo
+│   └── main.js        # Sự kiện và điều phối theo trang
+├── data/
+│   └── users.json     # Dữ liệu tài khoản khởi tạo
+└── image/             # Tài nguyên hình ảnh
 ```
 
-Sau đó mở `http://127.0.0.1:8000`.
+`login.html`, `register.html` và `trangchu.html` là các trang chuyển hướng tương thích với đường dẫn cũ.
 
 ## Dữ liệu và giới hạn bản mẫu
 
 - Việc làm lấy từ [Jobicy Jobs API](https://jobicy.com/jobs-rss-feed), được cache trong trình duyệt tối đa 6 giờ; mỗi tin có liên kết nguồn và nút ứng tuyển chuyển đến Jobicy.
-- `data/users.json` là dữ liệu khởi tạo dạng mảng JSON. Trình duyệt không thể ghi ngược vào tệp này; tài khoản đăng ký và phiên đăng nhập được lưu riêng trong `localStorage` của thiết bị.
-- Khi người dùng xác nhận đã ứng tuyển trên Jobicy, máy chủ ghi hồ sơ gồm thông tin tài khoản, việc làm, thời gian gửi và trạng thái `pending` vào `data/applications.json`. Trang hồ sơ hiển thị trạng thái “Chờ duyệt”; quản lý có thể đổi `status` thành `approved` hoặc `rejected` trong tệp JSON. Tệp ứng tuyển không được phục vụ trực tiếp qua HTTP.
-- Mật khẩu bản mẫu được băm PBKDF2 trước khi lưu cục bộ, nhưng đây không thay thế backend xác thực. Không dùng thông tin đăng nhập thật. Để triển khai công khai cần máy chủ, cơ sở dữ liệu và xác thực phía server.
-- Máy chủ này chỉ bind vào `127.0.0.1` cho mục đích phát triển cục bộ; không triển khai công khai vì đăng nhập và phiên người dùng hiện vẫn nằm phía trình duyệt.
+- `data/users.json` chỉ là dữ liệu khởi tạo; tài khoản đăng ký, phiên đăng nhập và hồ sơ ứng tuyển được lưu riêng trong `localStorage` của trình duyệt hiện tại. Trình duyệt không ghi ngược dữ liệu vào tệp JSON trong dự án.
+- Hồ sơ ứng tuyển được lưu với trạng thái “Lưu cục bộ”; không được đồng bộ hoặc gửi tới người duyệt. Muốn có hàng đợi duyệt chung cần bổ sung backend sau khi được chấp thuận.
+- Mật khẩu bản mẫu được băm PBKDF2 trước khi lưu cục bộ, nhưng đây không thay thế xác thực phía máy chủ. Không dùng thông tin đăng nhập thật.
 - Phân trang việc làm hiện chạy trên tối đa 100 kết quả mỗi truy vấn từ API.
